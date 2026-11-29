@@ -97,7 +97,7 @@
 <div class="controls">
   <div>
     <label for="time">Время <span class="tex" data-tex="\tau=\frac{ct}{L}"><svg style="vertical-align: -0.72ex; display: inline; width: 5.96ex; height: 2.485ex;" xmlns="http://www.w3.org/2000/svg" width="5.96ex" height="2.485ex" role="img" focusable="false" viewBox="0 -850.8 2872.8 1197.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D70F" d="M594 481L587 493C560 484 514 474 481 474C469 473 444 472 419 472C363 472 249 481 205 481C130 481 101 448 68 361L82 353L91 360C115 420 155 423 212 423C236 423 275 421 313 419C294 362 226 173 223 107C218 2 256-11 287-11C338-11 367 2 432 55L425 74L401 57C401 57 374 36 357 36C310 36 297 65 300 127C301 152 304 179 311 208L366 416L431 414C454 414 478 415 501 418C519 418 541 428 558 434C570 455 574 457 594 481Z"></path></g><g transform="translate(871.8,0)"><path data-c="3D" d="M680 330C678 340 677 350 677 360C677 370 678 380 680 390L80 390C82 380 83 370 83 360C83 350 82 340 80 330M680 110C678 120 677 130 677 140C677 150 678 160 680 170L80 170C82 160 83 150 83 140C83 130 82 120 80 110Z"></path></g><g transform="translate(1909.6,0)"><g transform="translate(220,394) scale(0.707)"><g><path data-c="1D450" d="M389 458C364 474 331 482 293 482C248 482 177 447 120 397C63 347 25 243 25 136C25 40 67-11 147-11C201-11 249 9 304 54L354 95L346 115L331 105C259 57 221 40 186 40C130 40 101 80 101 159C101 265 135 368 183 407C204 425 229 433 261 433C306 433 342 414 342 390L342 330L365 330C373 395 380 432 389 458Z"></path></g><g transform="translate(407,0)"><path data-c="1D461" d="M310 440C272 436 238 434 200 434C216 528 227 577 245 631L234 646C214 634 187 622 156 610L131 440C87 419 61 408 43 403L41 390L125 390L69 107C64 82 56 57 56 31C56 6 67-9 86-9C121-9 155 11 234 74C252 88 246 84 265 99L255 117L210 86C180 65 161 56 149 56C141 56 136 64 136 76C136 102 148 180 179 328L192 390L299 390Z"></path></g></g><g transform="translate(285.1,-345) scale(0.707)"><path data-c="1D43F" d="M523 165L492 165L475 103C466 71 458 54 448 50C436 44 360 39 304 39C249 39 224 40 162 46C162 58 162 69 164 81L256 613C263 651 270 658 307 661L349 664L352 692L232 689L97 692L94 664L141 662C165 661 176 653 176 636C176 621 173 592 167 559L81 55C78 37 65 30 21 23L16-3L170 0L395-3C436-3 465-3 500 0C499 25 510 103 523 165Z"></path></g><rect width="723.3" height="60" x="120" y="220"></rect></g></g></g></svg></span> — <span id="timev"></span></label>
-    <input id="time" type="range" min="0" max="4.3" step="0.001" value="0">
+    <input id="time" type="range" min="0" max="5.2" step="0.001" value="0">
   </div>
   <div>
     <label for="speed">Скорость анимации — <span id="speedv">×1</span></label>
@@ -122,7 +122,7 @@
 
 <section class="card">
     <h2>оба тела в одном масштабе</h2>
-    <svg id="scene" viewBox="0 0 840 640" role="img" aria-label="Слинки и упругий стержень рядом в лабораторной системе отсчёта"></svg>
+    <svg id="scene" viewBox="0 0 840 680" role="img" aria-label="Слинки и упругий стержень рядом в лабораторной системе отсчёта"></svg>
     <div class="status">
       <p id="slinkyStatus"></p>
       <p id="rodStatus"></p>
@@ -185,7 +185,7 @@
   // a — доля массы выше витка (сечения); у обоих тел массы равны.
   const ROD_STRAIN = 0.05;          // Mg/(K_стержня L): полное растяжение под весом — 2,5 %
   const TURNS = 20;
-  const M = { closed: 0.10 * (1 + ROD_STRAIN / 2), vs: 370, end: 4.3 };
+  const M = { closed: 0.10 * (1 + ROD_STRAIN / 2), vs: 350, end: 5.2 };
   let e, s, ratio, tC;           // e = Mg/(K_ст L), s = Mg/(K_сл L) (оба с увеличением)
   const stat = a => a - a * a / 2;  // ∫ натяжения: форма статического растяжения
   const evenPer = a => stat(((a % 2) + 2) % 2);
@@ -438,7 +438,7 @@
   function tick(now) {
     if (!playing) return;
     if (last !== null) {
-      tau = Math.min(M.end, tau + Math.min(0.05, (now - last) / 1000) * speed * M.end / 9);
+      tau = Math.min(M.end, tau + Math.min(0.05, (now - last) / 1000) * speed * 0.48);
       render();
       if (tau >= M.end) { pause(); return; }
     }
