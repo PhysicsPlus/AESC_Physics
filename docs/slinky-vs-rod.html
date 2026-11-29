@@ -35,9 +35,6 @@
   .controls .wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .controls .wide button { padding: 4px 10px; font-size: 14px; }
   input[type=range] { width: 100%; accent-color: var(--ink); }
-  .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; }
-  .seg button { border: 0; border-radius: 0; background: transparent; color: var(--ink); padding: 5px 12px; }
-  .seg button.on { background: var(--ink); color: #fff; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; margin: 4px 0 10px; }
   .legend > span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { display: inline-block; width: 26px; height: 0; border-top: 2px solid; }
@@ -49,9 +46,8 @@
                 linear-gradient(var(--gray), var(--gray)) center / 1.2px 100% no-repeat, #fff; }
   .card { background: var(--panel); border: 1px solid var(--light); border-radius: 8px; padding: 10px 12px 6px; margin-bottom: 14px; }
   .card h2 { font-size: 15px; font-weight: 400; color: #666; margin: 2px 0 4px; }
-  .grid { display: grid; grid-template-columns: 8fr 7fr; gap: 14px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
   .grid .card { min-width: 0; margin-bottom: 0; }
-  .stack { display: grid; gap: 14px; align-content: start; }
   svg { width: 100%; height: auto; display: block; }
   .status { font-size: 15px; margin: 4px 0 6px; }
   .status p { margin: 0 0 4px; min-height: 2.9em; }
@@ -101,18 +97,11 @@
 <div class="controls">
   <div>
     <label for="time">Время <span class="tex" data-tex="\tau=\frac{ct}{L}"><svg style="vertical-align: -0.72ex; display: inline; width: 5.96ex; height: 2.485ex;" xmlns="http://www.w3.org/2000/svg" width="5.96ex" height="2.485ex" role="img" focusable="false" viewBox="0 -850.8 2872.8 1197.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D70F" d="M594 481L587 493C560 484 514 474 481 474C469 473 444 472 419 472C363 472 249 481 205 481C130 481 101 448 68 361L82 353L91 360C115 420 155 423 212 423C236 423 275 421 313 419C294 362 226 173 223 107C218 2 256-11 287-11C338-11 367 2 432 55L425 74L401 57C401 57 374 36 357 36C310 36 297 65 300 127C301 152 304 179 311 208L366 416L431 414C454 414 478 415 501 418C519 418 541 428 558 434C570 455 574 457 594 481Z"></path></g><g transform="translate(871.8,0)"><path data-c="3D" d="M680 330C678 340 677 350 677 360C677 370 678 380 680 390L80 390C82 380 83 370 83 360C83 350 82 340 80 330M680 110C678 120 677 130 677 140C677 150 678 160 680 170L80 170C82 160 83 150 83 140C83 130 82 120 80 110Z"></path></g><g transform="translate(1909.6,0)"><g transform="translate(220,394) scale(0.707)"><g><path data-c="1D450" d="M389 458C364 474 331 482 293 482C248 482 177 447 120 397C63 347 25 243 25 136C25 40 67-11 147-11C201-11 249 9 304 54L354 95L346 115L331 105C259 57 221 40 186 40C130 40 101 80 101 159C101 265 135 368 183 407C204 425 229 433 261 433C306 433 342 414 342 390L342 330L365 330C373 395 380 432 389 458Z"></path></g><g transform="translate(407,0)"><path data-c="1D461" d="M310 440C272 436 238 434 200 434C216 528 227 577 245 631L234 646C214 634 187 622 156 610L131 440C87 419 61 408 43 403L41 390L125 390L69 107C64 82 56 57 56 31C56 6 67-9 86-9C121-9 155 11 234 74C252 88 246 84 265 99L255 117L210 86C180 65 161 56 149 56C141 56 136 64 136 76C136 102 148 180 179 328L192 390L299 390Z"></path></g></g><g transform="translate(285.1,-345) scale(0.707)"><path data-c="1D43F" d="M523 165L492 165L475 103C466 71 458 54 448 50C436 44 360 39 304 39C249 39 224 40 162 46C162 58 162 69 164 81L256 613C263 651 270 658 307 661L349 664L352 692L232 689L97 692L94 664L141 662C165 661 176 653 176 636C176 621 173 592 167 559L81 55C78 37 65 30 21 23L16-3L170 0L395-3C436-3 465-3 500 0C499 25 510 103 523 165Z"></path></g><rect width="723.3" height="60" x="120" y="220"></rect></g></g></g></svg></span> — <span id="timev"></span></label>
-    <input id="time" type="range" min="0" max="4.1" step="0.001" value="0">
+    <input id="time" type="range" min="0" max="4.3" step="0.001" value="0">
   </div>
   <div>
     <label for="speed">Скорость анимации — <span id="speedv">×1</span></label>
     <input id="speed" type="range" min="0.1" max="2" step="0.05" value="1">
-  </div>
-  <div>
-    <label>Вариант</label>
-    <div class="seg" id="mode">
-      <button data-m="stretched" class="on">растянутая слинки</button>
-      <button data-m="equal">равные параметры</button>
-    </div>
   </div>
   <div class="wide" id="presets">
     <button class="ghost" data-e="release">Отпускание</button>
@@ -131,37 +120,14 @@
   <span><i style="border-color:var(--gray);border-top-style:dashed"></i>низ до отпускания</span>
 </div>
 
-<div class="grid">
-  <section class="card">
-    <h2 id="sceneTitle">оба тела в одном масштабе</h2>
-    <svg id="scene" viewBox="0 0 480 600" role="img" aria-label="Слинки и упругий стержень рядом в лабораторной системе отсчёта"></svg>
+<section class="card">
+    <h2>оба тела в одном масштабе</h2>
+    <svg id="scene" viewBox="0 0 840 640" role="img" aria-label="Слинки и упругий стержень рядом в лабораторной системе отсчёта"></svg>
     <div class="status">
       <p id="slinkyStatus"></p>
       <p id="rodStatus"></p>
     </div>
-  </section>
-  <div class="stack">
-    <section class="card">
-      <h2>насколько опустились концы и центр масс</h2>
-      <svg id="drop" viewBox="0 0 420 270"></svg>
-      <div class="legend">
-        <span><i style="border-color:var(--blue)"></i>слинки</span>
-        <span><i style="border-color:var(--ink)"></i>стержень</span>
-        <span><i style="border-color:#555;border-top-style:dashed"></i>нижний конец</span>
-        <span><i style="border-color:var(--gray);border-top-width:4px"></i>центр масс, общий</span>
-      </div>
-      <p class="note">Сплошные линии — верхние концы, штриховые — нижние. Нижний конец стоит на месте, пока до него не
-        дошёл фронт. Центры масс обоих тел падают одинаково: <span class="tex" data-tex="\frac{gt^2}{2}"><svg style="vertical-align: -0.72ex; display: inline; width: 2.775ex; height: 3.078ex;" xmlns="http://www.w3.org/2000/svg" width="2.775ex" height="3.078ex" role="img" focusable="false" viewBox="0 -1136.3 1337.7 1483.5"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><g transform="translate(220,535.2) scale(0.707)"><g><path data-c="1D454" d="M498 427L495 433C467 426 447 424 393 424C377 450 367 459 342 469C321 477 296 482 275 482C234 482 184 463 140 430C84 388 55 330 55 259C55 182 100 136 177 136C185 136 196 136 207 137L166 99C150 84 139 66 139 52C139 42 146 31 160 19C84-6 53-21 16-52C-18-80-37-119-37-159C-37-230 33-276 142-276C271-276 384-204 384-121C384-85 363-49 320-14L260 35C226 62 213 81 213 100C213 109 219 119 234 138C237 142 238 143 240 146C338 170 409 253 409 342C409 351 409 360 406 375L405 378L439 378C456 378 466 379 489 382M318-154C318-206 249-248 166-248C84-248 27-206 27-145C27-107 45-72 77-45C103-24 125-14 176 1L253-58C299-94 318-121 318-154M337 341C337 238 289 168 219 168C158 168 126 209 126 288C126 383 177 448 250 448C308 448 337 412 337 341Z"></path></g><g transform="translate(500,0)"><g><path data-c="1D461" d="M310 440C272 436 238 434 200 434C216 528 227 577 245 631L234 646C214 634 187 622 156 610L131 440C87 419 61 408 43 403L41 390L125 390L69 107C64 82 56 57 56 31C56 6 67-9 86-9C121-9 155 11 234 74C252 88 246 84 265 99L255 117L210 86C180 65 161 56 149 56C141 56 136 64 136 76C136 102 148 180 179 328L192 390L299 390Z"></path></g><g transform="translate(366,363) scale(0.707)"><path data-c="32" d="M468-3C466 18 466 28 466 42C466 55 466 65 468 87L122 77L304 270C401 373 431 428 431 503C431 618 353 689 226 689C154 689 105 669 56 619L39 483L68 483L81 529C97 587 133 612 200 612C286 612 341 558 341 473C341 398 299 324 186 204L16 23L16-3L239 0Z"></path></g></g></g><g transform="translate(492.1,-345) scale(0.707)"><path data-c="32" d="M468-3C466 18 466 28 466 42C466 55 466 65 468 87L122 77L304 270C401 373 431 428 431 503C431 618 353 689 226 689C154 689 105 669 56 619L39 483L68 483L81 529C97 587 133 612 200 612C286 612 341 558 341 473C341 398 299 324 186 204L16 23L16-3L239 0Z"></path></g><rect width="1097.7" height="60" x="120" y="220"></rect></g></g></g></svg></span>.</p>
-    </section>
-    <section class="card">
-      <h2>где фронт: доля массы <span class="tex" data-tex="a"><svg style="vertical-align: -0.023ex; display: inline; width: 0.921ex; height: 1.023ex;" xmlns="http://www.w3.org/2000/svg" width="0.921ex" height="1.023ex" role="img" focusable="false" viewBox="0 -482 444 493"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D44E" d="M406 85L399 106C392 100 391 99 386 95C354 68 339 59 324 59C314 59 309 67 309 83C309 87 309 90 310 93L402 472L392 481L359 463C320 478 301 482 274 482C246 482 226 477 199 464C136 433 104 403 79 354C35 265 4 146 4 66C4 23 19-11 38-11C59-11 96 10 133 42C176 79 216 126 271 204L242 77C238 59 236 42 236 26C236 3 245-11 260-11C283-11 324 17 406 85M319 414C297 307 278 255 245 204C190 120 127 59 94 59C82 59 76 72 76 99C76 163 102 274 137 357C161 415 185 433 234 433C257 433 276 429 319 414Z"></path></g></g></g></svg></span> выше него</h2>
-      <svg id="front" viewBox="0 0 420 230"></svg>
-      <p class="note">В стержне фронт идёт равномерно и отражается от торцов. У слинки граница
-        <span class="tex" data-tex="b"><svg style="vertical-align: -0.023ex; display: inline; width: 0.961ex; height: 1.544ex;" xmlns="http://www.w3.org/2000/svg" width="0.961ex" height="1.544ex" role="img" focusable="false" viewBox="0 -733 463 744"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D44F" d="M433 376C433 414 424 453 412 468C405 477 392 482 377 482C353 482 323 474 295 460C244 433 211 403 149 324L235 722L223 733C171 707 135 698 63 691L59 670L107 670C131 670 141 663 141 646C141 639 140 628 139 622L38 71C37 68 37 64 37 61C37 22 85-11 140-11C177-11 228 8 271 39C367 107 433 244 433 376M361 352C361 288 340 202 310 137C277 68 237 36 183 36C137 36 112 59 112 101C112 126 116 154 125 191C144 271 168 319 208 361C241 395 293 424 322 424C348 424 361 401 361 352Z"></path></g></g></g></svg></span> подчиняется кубическому закону и разгоняется к низу,
-        где зазоры между витками малы.</p>
-    </section>
-  </div>
-</div>
+</section>
 
 <p class="note">Метка <span class="tex" data-tex="a"><svg style="vertical-align: -0.023ex; display: inline; width: 0.921ex; height: 1.023ex;" xmlns="http://www.w3.org/2000/svg" width="0.921ex" height="1.023ex" role="img" focusable="false" viewBox="0 -482 444 493"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D44E" d="M406 85L399 106C392 100 391 99 386 95C354 68 339 59 324 59C314 59 309 67 309 83C309 87 309 90 310 93L402 472L392 481L359 463C320 478 301 482 274 482C246 482 226 477 199 464C136 433 104 403 79 354C35 265 4 146 4 66C4 23 19-11 38-11C59-11 96 10 133 42C176 79 216 126 271 204L242 77C238 59 236 42 236 26C236 3 245-11 260-11C283-11 324 17 406 85M319 414C297 307 278 255 245 204C190 120 127 59 94 59C82 59 76 72 76 99C76 163 102 274 137 357C161 415 185 433 234 433C257 433 276 429 319 414Z"></path></g></g></g></svg></span> витка или сечения — доля массы выше него: у верхнего
   конца <span class="tex" data-tex="a=0"><svg style="vertical-align: -0.041ex; display: inline; width: 4.688ex; height: 1.471ex;" xmlns="http://www.w3.org/2000/svg" width="4.688ex" height="1.471ex" role="img" focusable="false" viewBox="0 -689 2259.6 709"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D44E" d="M406 85L399 106C392 100 391 99 386 95C354 68 339 59 324 59C314 59 309 67 309 83C309 87 309 90 310 93L402 472L392 481L359 463C320 478 301 482 274 482C246 482 226 477 199 464C136 433 104 403 79 354C35 265 4 146 4 66C4 23 19-11 38-11C59-11 96 10 133 42C176 79 216 126 271 204L242 77C238 59 236 42 236 26C236 3 245-11 260-11C283-11 324 17 406 85M319 414C297 307 278 255 245 204C190 120 127 59 94 59C82 59 76 72 76 99C76 163 102 274 137 357C161 415 185 433 234 433C257 433 276 429 319 414Z"></path></g><g transform="translate(721.8,0)"><path data-c="3D" d="M680 330C678 340 677 350 677 360C677 370 678 380 680 390L80 390C82 380 83 370 83 360C83 350 82 340 80 330M680 110C678 120 677 130 677 140C677 150 678 160 680 170L80 170C82 160 83 150 83 140C83 130 82 120 80 110Z"></path></g><g transform="translate(1759.6,0)"><path data-c="30" d="M465 366C465 585 400 689 263 689C108 689 29 566 29 324C29 207 50 106 85 57C120 8 176-20 238-20C389-20 465 110 465 366M381 316C381 103 343 15 251 15C154 15 113 116 113 360C113 571 150 654 245 654C342 654 381 556 381 316Z"></path></g></g></g></svg></span>, у нижнего <span class="tex" data-tex="a=1"><svg style="vertical-align: -0.023ex; display: inline; width: 4.688ex; height: 1.463ex;" xmlns="http://www.w3.org/2000/svg" width="4.688ex" height="1.463ex" role="img" focusable="false" viewBox="0 -694 2259.6 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D44E" d="M406 85L399 106C392 100 391 99 386 95C354 68 339 59 324 59C314 59 309 67 309 83C309 87 309 90 310 93L402 472L392 481L359 463C320 478 301 482 274 482C246 482 226 477 199 464C136 433 104 403 79 354C35 265 4 146 4 66C4 23 19-11 38-11C59-11 96 10 133 42C176 79 216 126 271 204L242 77C238 59 236 42 236 26C236 3 245-11 260-11C283-11 324 17 406 85M319 414C297 307 278 255 245 204C190 120 127 59 94 59C82 59 76 72 76 99C76 163 102 274 137 357C161 415 185 433 234 433C257 433 276 429 319 414Z"></path></g><g transform="translate(721.8,0)"><path data-c="3D" d="M680 330C678 340 677 350 677 360C677 370 678 380 680 390L80 390C82 380 83 370 83 360C83 350 82 340 80 330M680 110C678 120 677 130 677 140C677 150 678 160 680 170L80 170C82 160 83 150 83 140C83 130 82 120 80 110Z"></path></g><g transform="translate(1759.6,0)"><path data-c="31" d="M418-3L418 27L366 30C311 33 301 44 301 96L301 689L287 694C222 660 151 630 60 598L67 555L77 555L206 613L209 614C215 614 217 605 217 581L217 96C217 44 206 33 152 30L96 27L96-3L261 0Z"></path></g></g></g></svg></span>. После отпускания
@@ -179,6 +145,27 @@
   Стержень не смыкается: фронт со скоростью <span class="tex" data-tex="c"><svg style="vertical-align: -0.023ex; display: inline; width: 0.844ex; height: 1.023ex;" xmlns="http://www.w3.org/2000/svg" width="0.844ex" height="1.023ex" role="img" focusable="false" viewBox="0 -482 407 493"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D450" d="M389 458C364 474 331 482 293 482C248 482 177 447 120 397C63 347 25 243 25 136C25 40 67-11 147-11C201-11 249 9 304 54L354 95L346 115L331 105C259 57 221 40 186 40C130 40 101 80 101 159C101 265 135 368 183 407C204 425 229 433 261 433C306 433 342 414 342 390L342 330L365 330C373 395 380 432 389 458Z"></path></g></g></g></svg></span> доходит до нижнего торца при
   <span class="tex" data-tex="\tau=1"><svg style="vertical-align: -0.023ex; display: inline; width: 4.999ex; height: 1.463ex;" xmlns="http://www.w3.org/2000/svg" width="4.999ex" height="1.463ex" role="img" focusable="false" viewBox="0 -694 2409.6 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D70F" d="M594 481L587 493C560 484 514 474 481 474C469 473 444 472 419 472C363 472 249 481 205 481C130 481 101 448 68 361L82 353L91 360C115 420 155 423 212 423C236 423 275 421 313 419C294 362 226 173 223 107C218 2 256-11 287-11C338-11 367 2 432 55L425 74L401 57C401 57 374 36 357 36C310 36 297 65 300 127C301 152 304 179 311 208L366 416L431 414C454 414 478 415 501 418C519 418 541 428 558 434C570 455 574 457 594 481Z"></path></g><g transform="translate(871.8,0)"><path data-c="3D" d="M680 330C678 340 677 350 677 360C677 370 678 380 680 390L80 390C82 380 83 370 83 360C83 350 82 340 80 330M680 110C678 120 677 130 677 140C677 150 678 160 680 170L80 170C82 160 83 150 83 140C83 130 82 120 80 110Z"></path></g><g transform="translate(1909.6,0)"><path data-c="31" d="M418-3L418 27L366 30C311 33 301 44 301 96L301 689L287 694C222 660 151 630 60 598L67 555L77 555L206 613L209 614C215 614 217 605 217 581L217 96C217 44 206 33 152 30L96 27L96-3L261 0Z"></path></g></g></g></svg></span>, отражается, и при <span class="tex" data-tex="\tau=2"><svg style="vertical-align: -0.023ex; display: inline; width: 4.999ex; height: 1.452ex;" xmlns="http://www.w3.org/2000/svg" width="4.999ex" height="1.452ex" role="img" focusable="false" viewBox="0 -689 2409.6 700"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D70F" d="M594 481L587 493C560 484 514 474 481 474C469 473 444 472 419 472C363 472 249 481 205 481C130 481 101 448 68 361L82 353L91 360C115 420 155 423 212 423C236 423 275 421 313 419C294 362 226 173 223 107C218 2 256-11 287-11C338-11 367 2 432 55L425 74L401 57C401 57 374 36 357 36C310 36 297 65 300 127C301 152 304 179 311 208L366 416L431 414C454 414 478 415 501 418C519 418 541 428 558 434C570 455 574 457 594 481Z"></path></g><g transform="translate(871.8,0)"><path data-c="3D" d="M680 330C678 340 677 350 677 360C677 370 678 380 680 390L80 390C82 380 83 370 83 360C83 350 82 340 80 330M680 110C678 120 677 130 677 140C677 150 678 160 680 170L80 170C82 160 83 150 83 140C83 130 82 120 80 110Z"></path></g><g transform="translate(1909.6,0)"><path data-c="32" d="M468-3C466 18 466 28 466 42C466 55 466 65 468 87L122 77L304 270C401 373 431 428 431 503C431 618 353 689 226 689C154 689 105 669 56 619L39 483L68 483L81 529C97 587 133 612 200 612C286 612 341 558 341 473C341 398 299 324 186 204L16 23L16-3L239 0Z"></path></g></g></g></svg></span> стержень
   снова растянут, как перед отпусканием, но уже весь движется с одной скоростью.</p>
+<div class="grid">
+  <section class="card">
+    <h2>насколько опустились концы и центр масс</h2>
+    <svg id="drop" viewBox="0 0 420 270"></svg>
+    <div class="legend">
+      <span><i style="border-color:var(--blue)"></i>слинки</span>
+      <span><i style="border-color:var(--ink)"></i>стержень</span>
+      <span><i style="border-color:#555;border-top-style:dashed"></i>нижний конец</span>
+      <span><i style="border-color:var(--gray);border-top-width:4px"></i>центр масс, общий</span>
+    </div>
+    <p class="note">Сплошные линии — верхние концы, штриховые — нижние. Нижний конец стоит на месте, пока до него не
+      дошёл фронт. Центры масс обоих тел падают одинаково: <span class="tex" data-tex="\frac{gt^2}{2}"><svg style="vertical-align: -0.72ex; display: inline; width: 2.775ex; height: 3.078ex;" xmlns="http://www.w3.org/2000/svg" width="2.775ex" height="3.078ex" role="img" focusable="false" viewBox="0 -1136.3 1337.7 1483.5"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><g transform="translate(220,535.2) scale(0.707)"><g><path data-c="1D454" d="M498 427L495 433C467 426 447 424 393 424C377 450 367 459 342 469C321 477 296 482 275 482C234 482 184 463 140 430C84 388 55 330 55 259C55 182 100 136 177 136C185 136 196 136 207 137L166 99C150 84 139 66 139 52C139 42 146 31 160 19C84-6 53-21 16-52C-18-80-37-119-37-159C-37-230 33-276 142-276C271-276 384-204 384-121C384-85 363-49 320-14L260 35C226 62 213 81 213 100C213 109 219 119 234 138C237 142 238 143 240 146C338 170 409 253 409 342C409 351 409 360 406 375L405 378L439 378C456 378 466 379 489 382M318-154C318-206 249-248 166-248C84-248 27-206 27-145C27-107 45-72 77-45C103-24 125-14 176 1L253-58C299-94 318-121 318-154M337 341C337 238 289 168 219 168C158 168 126 209 126 288C126 383 177 448 250 448C308 448 337 412 337 341Z"></path></g><g transform="translate(500,0)"><g><path data-c="1D461" d="M310 440C272 436 238 434 200 434C216 528 227 577 245 631L234 646C214 634 187 622 156 610L131 440C87 419 61 408 43 403L41 390L125 390L69 107C64 82 56 57 56 31C56 6 67-9 86-9C121-9 155 11 234 74C252 88 246 84 265 99L255 117L210 86C180 65 161 56 149 56C141 56 136 64 136 76C136 102 148 180 179 328L192 390L299 390Z"></path></g><g transform="translate(366,363) scale(0.707)"><path data-c="32" d="M468-3C466 18 466 28 466 42C466 55 466 65 468 87L122 77L304 270C401 373 431 428 431 503C431 618 353 689 226 689C154 689 105 669 56 619L39 483L68 483L81 529C97 587 133 612 200 612C286 612 341 558 341 473C341 398 299 324 186 204L16 23L16-3L239 0Z"></path></g></g></g><g transform="translate(492.1,-345) scale(0.707)"><path data-c="32" d="M468-3C466 18 466 28 466 42C466 55 466 65 468 87L122 77L304 270C401 373 431 428 431 503C431 618 353 689 226 689C154 689 105 669 56 619L39 483L68 483L81 529C97 587 133 612 200 612C286 612 341 558 341 473C341 398 299 324 186 204L16 23L16-3L239 0Z"></path></g><rect width="1097.7" height="60" x="120" y="220"></rect></g></g></g></svg></span>.</p>
+  </section>
+  <section class="card">
+    <h2>где фронт: доля массы <span class="tex" data-tex="a"><svg style="vertical-align: -0.023ex; display: inline; width: 0.921ex; height: 1.023ex;" xmlns="http://www.w3.org/2000/svg" width="0.921ex" height="1.023ex" role="img" focusable="false" viewBox="0 -482 444 493"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D44E" d="M406 85L399 106C392 100 391 99 386 95C354 68 339 59 324 59C314 59 309 67 309 83C309 87 309 90 310 93L402 472L392 481L359 463C320 478 301 482 274 482C246 482 226 477 199 464C136 433 104 403 79 354C35 265 4 146 4 66C4 23 19-11 38-11C59-11 96 10 133 42C176 79 216 126 271 204L242 77C238 59 236 42 236 26C236 3 245-11 260-11C283-11 324 17 406 85M319 414C297 307 278 255 245 204C190 120 127 59 94 59C82 59 76 72 76 99C76 163 102 274 137 357C161 415 185 433 234 433C257 433 276 429 319 414Z"></path></g></g></g></svg></span> выше него</h2>
+    <svg id="front" viewBox="0 0 420 270"></svg>
+    <p class="note">В стержне фронт идёт равномерно и отражается от торцов. У слинки граница
+      <span class="tex" data-tex="b"><svg style="vertical-align: -0.023ex; display: inline; width: 0.961ex; height: 1.544ex;" xmlns="http://www.w3.org/2000/svg" width="0.961ex" height="1.544ex" role="img" focusable="false" viewBox="0 -733 463 744"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g><g><path data-c="1D44F" d="M433 376C433 414 424 453 412 468C405 477 392 482 377 482C353 482 323 474 295 460C244 433 211 403 149 324L235 722L223 733C171 707 135 698 63 691L59 670L107 670C131 670 141 663 141 646C141 639 140 628 139 622L38 71C37 68 37 64 37 61C37 22 85-11 140-11C177-11 228 8 271 39C367 107 433 244 433 376M361 352C361 288 340 202 310 137C277 68 237 36 183 36C137 36 112 59 112 101C112 126 116 154 125 191C144 271 168 319 208 361C241 395 293 424 322 424C348 424 361 401 361 352Z"></path></g></g></g></svg></span> подчиняется кубическому закону и разгоняется к низу,
+      где зазоры между витками малы.</p>
+  </section>
+</div>
 <details>
   <summary>Параметры и допущения</summary>
   <p id="params"></p>
@@ -197,20 +184,9 @@
   // Длины — в единицах длины ненагруженного стержня L, время τ = ct/L.
   // a — доля массы выше витка (сечения); у обоих тел массы равны.
   const ROD_STRAIN = 0.05;          // Mg/(K_стержня L): полное растяжение под весом — 2,5 %
-  const TURNS = 16;
-  const SCEN = {
-    stretched: {
-      closed: 0.22 * (1 + ROD_STRAIN / 2), mag: 1, vs: 345, end: 4.1,
-      title: 'оба тела в одном масштабе',
-      params: 'Массы одинаковы. Стержень под собственным весом удлинён на 2,5 %. Длина сомкнутой слинки — 22 % её длины в подвешенном состоянии, продольная жёсткость примерно в 32 раза меньше, чем у стержня. Подвешенные длины тел равны.'
-    },
-    equal: {
-      closed: 1, mag: 14, vs: 172, end: 2.2,
-      title: 'смещения увеличены в 14 раз',
-      params: 'Массы, продольные жёсткости и длины без нагрузки одинаковы (у слинки это длина сомкнутых витков). Под собственным весом оба тела удлинены на 2,5 %; на рисунке смещения увеличены в 14 раз.'
-    }
-  };
-  let M, e, s, ratio, tC;           // e = Mg/(K_ст L), s = Mg/(K_сл L) (оба с увеличением)
+  const TURNS = 20;
+  const M = { closed: 0.10 * (1 + ROD_STRAIN / 2), vs: 370, end: 4.3 };
+  let e, s, ratio, tC;           // e = Mg/(K_ст L), s = Mg/(K_сл L) (оба с увеличением)
   const stat = a => a - a * a / 2;  // ∫ натяжения: форма статического растяжения
   const evenPer = a => stat(((a % 2) + 2) % 2);
   // стержень: Даламбер в свободно падающей системе + само падение eτ²/2
@@ -274,7 +250,7 @@
 
   // ---- сцена с телами ----
   const sc = scene('scene');
-  const SX = 105, R = 55, RX = 270, RW = 84, TOP = 50;
+  const SX = 300, R = 68, RX = 530, RW = 100, TOP = 50;
   const H = pos => TOP + M.vs * pos;
   const hatch = el('pattern', { id: 'comp', width: 6, height: 6, patternUnits: 'userSpaceOnUse',
     patternTransform: 'rotate(45)' }, sc.defs);
@@ -282,13 +258,13 @@
   el('text', { x: SX, y: 20, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600, fill: INK }, sc.stat).textContent = 'Слинки';
   el('text', { x: RX, y: 20, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600, fill: INK }, sc.stat).textContent = 'Стержень';
   // потолок: линия 1,6 px со штриховкой сверху
-  line(sc.stat, 30, 42, 340, 42, { 'stroke-width': 1.6 });
-  for (let x = 34; x <= 336; x += 9) line(sc.stat, x, 42, x + 7, 35, { 'stroke-width': 0.8 });
+  line(sc.stat, 200, 42, 640, 42, { 'stroke-width': 1.6 });
+  for (let x = 204; x <= 636; x += 9) line(sc.stat, x, 42, x + 7, 35, { 'stroke-width': 0.8 });
   const hook = el('path', { d: `M${SX} 42V${TOP}M${RX} 42V${TOP}`, stroke: INK, 'stroke-width': 1.6 }, sc.stat);
   const level = el('g', {}, sc.stat);
-  line(level, 30, 0, 350, 0, { stroke: GRAY, 'stroke-dasharray': '5 5' });
-  ntext(level, 356, 0, 'низ до', { dy: '-.25em', fill: '#666' });
-  ntext(level, 356, 0, 'отпускания', { dy: '.95em', fill: '#666' });
+  line(level, 200, 0, 660, 0, { stroke: GRAY, 'stroke-dasharray': '5 5' });
+  ntext(level, 666, 0, 'низ до', { dy: '-.25em', fill: '#666' });
+  ntext(level, 666, 0, 'отпускания', { dy: '.95em', fill: '#666' });
 
   const packRect = el('rect', { x: SX - R - 6, width: 2 * R + 12, rx: 4, fill: BLUE, 'fill-opacity': 0.14 }, sc.g);
   const openCoils = el('path', { fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }, sc.g);
@@ -316,7 +292,7 @@
   function drawScene(t) {
     hook.style.display = t === 0 ? '' : 'none';
     const b = packed(t);
-    const depth = 0.45 * M.vs * M.closed / TURNS;
+    const depth = 3;
     const sTop = H(slinkyY(0, t, b)), sB = H(slinkyY(b, t, b)), sBot = H(slinkyY(1, t, b));
     place(packRect, sTop - 2 * depth - 3, b > 0 ? sB + 3 : sTop - 2 * depth - 3);
     openCoils.setAttribute('d', coilPath(b, 1, t, b, depth));
@@ -413,7 +389,7 @@
       dot(g, tX(t), dY(curves[k](t)), k[0] === 's' ? BLUE : k === 'cm' ? GRAY : INK, 3.5);
   }
 
-  const fr = scene('front'), FY0 = 34, FY1 = 222;
+  const fr = scene('front'), FY0 = 34, FY1 = 256;
   const fY = a => FY0 + (FY1 - 22 - FY0) * a;
   function drawFrontStatic() {
     axes(fr, FY0, FY1, 'a');
@@ -442,17 +418,14 @@
     for (const btn of document.querySelectorAll('#presets button'))
       btn.classList.toggle('on', Math.abs(tau - events[btn.dataset.e]) < 1e-9);
   }
-  function setMode(name) {
-    M = SCEN[name];
-    e = ROD_STRAIN * M.mag;
+  function setup() {
+    e = ROD_STRAIN;
     s = 2 * (1 - M.closed) + e;               // равные подвешенные длины
     ratio = Math.sqrt(s / e);                 // √(K_ст / K_сл)
     tC = ratio / Math.sqrt(3);
     events.collapse = tC;
     $('time').max = M.end;
-    $('sceneTitle').textContent = M.title;
-    $('params').textContent = M.params + ` Витки смыкаются при τ ≈ ${num(tC, 2)}, фронт в стержне доходит до низа при τ = 1 и возвращается наверх при τ = 2.`;
-    document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.m === name));
+    $('params').textContent = `Массы тел одинаковы. Стержень под собственным весом удлинён на 2,5 %. Длина сомкнутой слинки — 10 % её длины в подвешенном состоянии, продольная жёсткость примерно в ${Math.round(s / e)} раз меньше, чем у стержня. Подвешенные длины тел равны.` + ` Витки смыкаются при τ ≈ ${num(tC, 2)}, фронт в стержне доходит до низа при τ = 1 и возвращается наверх при τ = 2.`;
     const box = $('presets'), tail = box.querySelector('label');
     [...box.querySelectorAll('button')].sort((p, q) => events[p.dataset.e] - events[q.dataset.e])
       .forEach(btn => box.insertBefore(btn, tail));
@@ -482,10 +455,9 @@
   $('time').addEventListener('input', () => seek(Number($('time').value)));
   $('speed').addEventListener('input', () => { speed = Number($('speed').value); $('speedv').textContent = '×' + num(speed, 2).replace(/,?0+$/, ''); });
   $('cmBox').addEventListener('change', render);
-  document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
   document.querySelectorAll('#presets button').forEach(b => b.addEventListener('click', () => seek(events[b.dataset.e])));
   if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embed');
-  setMode('stretched');
+  setup();
 })();
 </script>
 </body>
